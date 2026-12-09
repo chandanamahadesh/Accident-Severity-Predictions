@@ -1,0 +1,498 @@
+{
+  "predictions": [
+    {
+      "id": "pred_0_20251223221403",
+      "user_id": "user_0_20251223221145",
+      "username": "abc",
+      "timestamp": "2025-12-23T22:14:03.530603",
+      "input_data": {
+        "state": "Karnataka",
+        "city": "Bangalore",
+        "year": "2024",
+        "month": "April",
+        "day": "Monday",
+        "time": "22:58",
+        "vehicles": "1",
+        "vehicle_type": "Auto-Rickshaw",
+        "casualties": "2",
+        "fatalities": "1",
+        "weather": "Foggy",
+        "road_type": "National Highway",
+        "road_condition": "Damaged",
+        "lighting": "Dawn",
+        "traffic_control": "Signals",
+        "speed": "30",
+        "driver_age": "18",
+        "driver_gender": "Female",
+        "license_status": "Valid",
+        "alcohol": "No",
+        "location_details": "Bridge"
+      },
+      "result": {
+        "severity": "Minor",
+        "confidence": 81.51140820994569,
+        "probabilities": {
+          "Fatal": 0.6953100147541709,
+          "Minor": 81.51140820994569,
+          "Serious": 17.79328105352515
+        }
+      }
+    },
+    {
+      "id": "pred_1_20251223221949",
+      "user_id": "user_0_20251223221145",
+      "username": "abc",
+      "timestamp": "2025-12-23T22:19:49.544160",
+      "input_data": {
+        "state": "Karnataka",
+        "city": "Bangalore",
+        "year": "2023",
+        "month": "June",
+        "day": "Friday",
+        "time": "18:00",
+        "vehicles": "2",
+        "vehicle_type": "Two-Wheeler",
+        "casualties": "4",
+        "fatalities": "1",
+        "weather": "Rainy",
+        "road_type": "State Highway",
+        "road_condition": "Wet",
+        "lighting": "Dusk",
+        "traffic_control": "Signals",
+        "speed": "80",
+        "driver_age": "28",
+        "driver_gender": "Male",
+        "license_status": "Valid",
+        "alcohol": "No",
+        "location_details": "Intersection"
+      },
+      "result": {
+        "severity": "Minor",
+        "confidence": 80.12561102722677,
+        "probabilities": {
+          "Fatal": 0.6137373001820194,
+          "Minor": 80.12561102722677,
+          "Serious": 19.260649134737193
+        }
+      }
+    },
+    {
+      "id": "pred_2_20251223222734",
+      "user_id": "user_0_20251223221145",
+      "username": "abc",
+      "timestamp": "2025-12-23T22:27:34.853976",
+      "input_data": {
+        "state": "Karnataka",
+        "city": "Bangalore",
+        "year": "2023",
+        "month": "June",
+        "day": "Friday",
+        "time": "18:00",
+        "vehicles": "2",
+        "vehicle_type": "Two-Wheeler",
+        "casualties": "4",
+        "fatalities": "1",
+        "weather": "Rainy",
+        "road_type": "State Highway",
+        "road_condition": "Wet",
+        "lighting": "Dusk",
+        "traffic_control": "Signals",
+        "speed": "80",
+        "driver_age": "28",
+        "driver_gender": "Male",
+        "license_status": "Valid",
+        "alcohol": "No",
+        "location_details": "Intersection"
+      },
+      "result": {
+        "severity": "Minor",
+        "confidence": 80.12561102722677,
+        "probabilities": {
+          "Fatal": 0.6137373001820194,
+          "Minor": 80.12561102722677,
+          "Serious": 19.260649134737193
+        }
+      }
+    },
+    {
+      "id": "pred_3_20251223222832",
+      "user_id": "user_0_20251223221145",
+      "username": "abc",
+      "timestamp": "2025-12-23T22:28:32.293845",
+      "input_data": {
+        "state": "Karnataka",
+        "city": "Bangalore",
+        "year": "2023",
+        "month": "June",
+        "day": "Friday",
+        "time": "18:00",
+        "vehicles": "5",
+        "vehicle_type": "Two-Wheeler",
+        "casualties": "3",
+        "fatalities": "3",
+        "weather": "Clear",
+        "road_type": "National Highway",
+        "road_condition": "Damaged",
+        "lighting": "Dawn",
+        "traffic_control": "Police Checkpost",
+        "speed": "120",
+        "driver_age": "18",
+        "driver_gender": "Male",
+        "license_status": "Valid",
+        "alcohol": "Yes",
+        "location_details": "Curve"
+      },
+      "result": {
+        "severity": "Fatal",
+        "confidence": 90.05144150811003,
+        "probabilities": {
+          "Fatal": 90.05144150811003,
+          "Minor": 3.2318050312547593,
+          "Serious": 6.716753041540057
+        }
+      }
+    },
+    {
+      "id": "pred_4_20251223222947",
+      "user_id": "user_0_20251223221145",
+      "username": "abc",
+      "timestamp": "2025-12-23T22:29:47.869854",
+      "input_data": {
+        "state": "Karnataka",
+        "city": "Bangalore",
+        "year": "2024",
+        "month": "November",
+        "day": "Wednesday",
+        "time": "18:00",
+        "vehicles": "3",
+        "vehicle_type": "Two-Wheeler",
+        "casualties": "3",
+        "fatalities": "2",
+        "weather": "Rainy",
+        "road_type": "National Highway",
+        "road_condition": "Wet",
+        "lighting": "Dusk",
+        "traffic_control": "Signals",
+        "speed": "80",
+        "driver_age": "21",
+        "driver_gender": "Male",
+        "license_status": "Valid",
+        "alcohol": "No",
+        "location_details": "Curve"
+      },
+      "result": {
+        "severity": "Minor",
+        "confidence": 58.540536836261126,
+        "probabilities": {
+          "Fatal": 10.318231956853898,
+          "Minor": 58.540536836261126,
+          "Serious": 31.14123153284788
+        }
+      }
+    },
+    {
+      "id": "pred_5_20251223223407",
+      "user_id": "user_0_20251223221145",
+      "username": "abc",
+      "timestamp": "2025-12-23T22:34:07.093113",
+      "input_data": {
+        "state": "Karnataka",
+        "city": "Bangalore",
+        "year": "2023",
+        "month": "June",
+        "day": "Friday",
+        "time": "18:00",
+        "vehicles": "2",
+        "vehicle_type": "Two-Wheeler",
+        "casualties": "4",
+        "fatalities": "1",
+        "weather": "Rainy",
+        "road_type": "State Highway",
+        "road_condition": "Wet",
+        "lighting": "Dusk",
+        "traffic_control": "Signals",
+        "speed": "80",
+        "driver_age": "28",
+        "driver_gender": "Male",
+        "license_status": "Valid",
+        "alcohol": "No",
+        "location_details": "Intersection"
+      },
+      "result": {
+        "severity": "Serious",
+        "confidence": 99.48130172108974,
+        "probabilities": {
+          "Fatal": 0.424148356790115,
+          "Minor": 0.09454671269524577,
+          "Serious": 99.48130172108974
+        }
+      }
+    },
+    {
+      "id": "pred_6_20251223223527",
+      "user_id": "user_0_20251223221145",
+      "username": "abc",
+      "timestamp": "2025-12-23T22:35:27.350210",
+      "input_data": {
+        "state": "Maharashtra",
+        "city": "Mumbai",
+        "year": "2023",
+        "month": "January",
+        "day": "Monday",
+        "time": "14:30",
+        "vehicles": "3",
+        "vehicle_type": "Car",
+        "casualties": "5",
+        "fatalities": "3",
+        "weather": "Foggy",
+        "road_type": "National Highway",
+        "road_condition": "Wet",
+        "lighting": "Dark",
+        "traffic_control": "Signs",
+        "speed": "100",
+        "driver_age": "35",
+        "driver_gender": "Male",
+        "license_status": "Valid",
+        "alcohol": "Yes",
+        "location_details": "Curve"
+      },
+      "result": {
+        "severity": "Fatal",
+        "confidence": 99.99425390682767,
+        "probabilities": {
+          "Fatal": 99.99425390682767,
+          "Minor": 0.001317405800066745,
+          "Serious": 0.004430749378649309
+        }
+      }
+    },
+    {
+      "id": "pred_7_20251224094602",
+      "user_id": "user_0_20251223221145",
+      "username": "abc",
+      "timestamp": "2025-12-24T09:46:02.746005",
+      "input_data": {
+        "state": "Karnataka",
+        "city": "Bangalore",
+        "year": "2023",
+        "month": "June",
+        "day": "Tuesday",
+        "time": "18:00",
+        "vehicles": "2",
+        "vehicle_type": "Two-Wheeler",
+        "casualties": "3",
+        "fatalities": "2",
+        "weather": "Rainy",
+        "road_type": "National Highway",
+        "road_condition": "Wet",
+        "lighting": "Dusk",
+        "traffic_control": "Signs",
+        "speed": "100",
+        "driver_age": "22",
+        "driver_gender": "Male",
+        "license_status": "Valid",
+        "alcohol": "Yes",
+        "location_details": "Curve"
+      },
+      "result": {
+        "severity": "Fatal",
+        "confidence": 98.94692482338634,
+        "probabilities": {
+          "Fatal": 98.94692482338634,
+          "Minor": 0.006822014434576793,
+          "Serious": 1.0462558288175499
+        }
+      }
+    },
+    {
+      "id": "pred_8_20260108163424",
+      "user_id": "user_0_20251223221145",
+      "username": "abc",
+      "timestamp": "2026-01-08T16:34:24.653023",
+      "input_data": {
+        "state": "Karnataka",
+        "city": "Mumbai",
+        "year": "2018",
+        "month": "January",
+        "day": "Monday",
+        "time": "22:59",
+        "vehicles": "1",
+        "vehicle_type": "Car",
+        "casualties": "0",
+        "fatalities": "0",
+        "weather": "Clear",
+        "road_type": "National Highway",
+        "road_condition": "Dry",
+        "lighting": "Daylight",
+        "traffic_control": "Signals",
+        "speed": "30",
+        "driver_age": "18",
+        "driver_gender": "Male",
+        "license_status": "Expired",
+        "alcohol": "No",
+        "location_details": "Straight Road"
+      },
+      "result": {
+        "severity": "Minor",
+        "confidence": 97.16894288872275,
+        "probabilities": {
+          "Fatal": 0.013238298617561345,
+          "Minor": 97.16894288872275,
+          "Serious": 2.817819627566948
+        }
+      }
+    },
+    {
+      "id": "pred_9_20260108163529",
+      "user_id": "user_0_20251223221145",
+      "username": "abc",
+      "timestamp": "2026-01-08T16:35:29.758940",
+      "input_data": {
+        "state": "Maharashtra",
+        "city": "Mumbai",
+        "year": "2023",
+        "month": "January",
+        "day": "Monday",
+        "time": "14:30",
+        "vehicles": "3",
+        "vehicle_type": "Car",
+        "casualties": "5",
+        "fatalities": "3",
+        "weather": "Foggy",
+        "road_type": "National Highway",
+        "road_condition": "Wet",
+        "lighting": "Dark",
+        "traffic_control": "Signs",
+        "speed": "100",
+        "driver_age": "35",
+        "driver_gender": "Male",
+        "license_status": "Valid",
+        "alcohol": "Yes",
+        "location_details": "Curve"
+      },
+      "result": {
+        "severity": "Fatal",
+        "confidence": 99.99425390682767,
+        "probabilities": {
+          "Fatal": 99.99425390682767,
+          "Minor": 0.001317405800066745,
+          "Serious": 0.004430749378649309
+        }
+      }
+    },
+    {
+      "id": "pred_10_20260108163631",
+      "user_id": "user_0_20251223221145",
+      "username": "abc",
+      "timestamp": "2026-01-08T16:36:31.920295",
+      "input_data": {
+        "state": "Karnataka",
+        "city": "Bangalore",
+        "year": "2023",
+        "month": "June",
+        "day": "Friday",
+        "time": "18:00",
+        "vehicles": "2",
+        "vehicle_type": "Two-Wheeler",
+        "casualties": "4",
+        "fatalities": "1",
+        "weather": "Rainy",
+        "road_type": "State Highway",
+        "road_condition": "Wet",
+        "lighting": "Dusk",
+        "traffic_control": "Signals",
+        "speed": "80",
+        "driver_age": "28",
+        "driver_gender": "Male",
+        "license_status": "Valid",
+        "alcohol": "No",
+        "location_details": "Intersection"
+      },
+      "result": {
+        "severity": "Serious",
+        "confidence": 99.48130172108974,
+        "probabilities": {
+          "Fatal": 0.424148356790115,
+          "Minor": 0.09454671269524577,
+          "Serious": 99.48130172108974
+        }
+      }
+    },
+    {
+      "id": "pred_11_20260108170535",
+      "user_id": "user_0_20251223221145",
+      "username": "abc",
+      "timestamp": "2026-01-08T17:05:35.190245",
+      "input_data": {
+        "state": "Maharashtra",
+        "city": "Mumbai",
+        "year": "2023",
+        "month": "January",
+        "day": "Monday",
+        "time": "14:30",
+        "vehicles": "3",
+        "vehicle_type": "Car",
+        "casualties": "5",
+        "fatalities": "3",
+        "weather": "Foggy",
+        "road_type": "National Highway",
+        "road_condition": "Wet",
+        "lighting": "Dark",
+        "traffic_control": "Signs",
+        "speed": "100",
+        "driver_age": "35",
+        "driver_gender": "Male",
+        "license_status": "Valid",
+        "alcohol": "Yes",
+        "location_details": "Curve"
+      },
+      "result": {
+        "severity": "Fatal",
+        "confidence": 99.90884318744024,
+        "probabilities": {
+          "Fatal": 99.90884318744024,
+          "Minor": 0.002384704246872499,
+          "Serious": 0.08877250443419928
+        }
+      }
+    },
+    {
+      "id": "pred_12_20260108170622",
+      "user_id": "user_0_20251223221145",
+      "username": "abc",
+      "timestamp": "2026-01-08T17:06:22.642845",
+      "input_data": {
+        "state": "Karnataka",
+        "city": "Bangalore",
+        "year": "2023",
+        "month": "January",
+        "day": "Friday",
+        "time": "18:00",
+        "vehicles": "2",
+        "vehicle_type": "Two-Wheeler",
+        "casualties": "4",
+        "fatalities": "1",
+        "weather": "Rainy",
+        "road_type": "State Highway",
+        "road_condition": "Wet",
+        "lighting": "Dusk",
+        "traffic_control": "Signals",
+        "speed": "80",
+        "driver_age": "28",
+        "driver_gender": "Male",
+        "license_status": "Valid",
+        "alcohol": "No",
+        "location_details": "Intersection"
+      },
+      "result": {
+        "severity": "Serious",
+        "confidence": 98.93605676655464,
+        "probabilities": {
+          "Fatal": 0.6093398384560762,
+          "Minor": 0.454604567146058,
+          "Serious": 98.93605676655464
+        }
+      }
+    }
+  ]
+}

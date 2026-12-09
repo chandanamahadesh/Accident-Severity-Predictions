@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Accident Prediction System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h3 class="hero-title">AI-Powered Road Accident Severity Prediction</h3>
+                <div class="hero-stats-mini">
+                    <div class="stat-mini">
+                        <strong>3,000+</strong>
+                        <span>Training Data</span>
+                    </div>
+                    <div class="stat-mini">
+                        <strong>33</strong>
+                        <span>Features</span>
+                    </div>
+                    <div class="stat-mini">
+                        <strong>3</strong>
+                        <span>Severity Levels</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="{{ url_for('predict') }}" class="btn btn-hero-primary">
+                        <i class="fas fa-calculator"></i> Make Prediction
+                    </a>
+                    <a href="{{ url_for('maps') }}" class="btn btn-hero-secondary">
+                        <i class="fas fa-map-marked-alt"></i> View Maps
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-visual-simple">
+                    <i class="fas fa-car-crash hero-icon-main"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section-home">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card-home">
+                    <div class="feature-icon-large">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI-Powered Prediction</h3>
+                    <p>Advanced ensemble machine learning model combining Random Forest, XGBoost, and Gradient Boosting algorithms for maximum accuracy.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 99.33% Accuracy Rate</li>
+                        <li><i class="fas fa-check"></i> Real-time Processing</li>
+                        <li><i class="fas fa-check"></i> 33 Feature Analysis</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card-home">
+                    <div class="feature-icon-large orange">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Interactive Maps</h3>
+                    <p>Google Maps integration with real-time traffic analysis and comprehensive accident hotspot visualization for better route planning.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Live Traffic Data</li>
+                        <li><i class="fas fa-check"></i> Accident Hotspots</li>
+                        <li><i class="fas fa-check"></i> Route Analysis</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card-home">
+                    <div class="feature-icon-large green">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Data Analytics</h3>
+                    <p>Comprehensive visualization dashboard with interactive charts showing detailed accident patterns, trends, and statistical insights.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 6+ Chart Types</li>
+                        <li><i class="fas fa-check"></i> Trend Analysis</li>
+                        <li><i class="fas fa-check"></i> Export Reports</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Severity Levels Section -->
+<section class="severity-section-home">
+    <div class="container">
+        <div class="section-header-home text-center">
+            <h2>Understanding Severity Levels</h2>
+            <p>Our AI classifies accidents into three distinct categories based on 22 critical parameters</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="severity-card-home fatal">
+                    <div class="severity-header">
+                        <i class="fas fa-skull-crossbones"></i>
+                        <h3>Fatal</h3>
+                    </div>
+                    <div class="severity-body">
+                        <p class="severity-description">Accidents resulting in one or more deaths or life-threatening injuries requiring immediate emergency response.</p>
+                        <div class="severity-criteria">
+                            <h4>Key Indicators:</h4>
+                            <ul>
+                                <li><i class="fas fa-angle-right"></i> 2+ Fatalities</li>
+                                <li><i class="fas fa-angle-right"></i> High Speed Collision</li>
+                                <li><i class="fas fa-angle-right"></i> Dangerous Conditions</li>
+                                <li><i class="fas fa-angle-right"></i> Multiple Vehicles</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="severity-card-home serious">
+                    <div class="severity-header">
+                        <i class="fas fa-ambulance"></i>
+                        <h3>Serious</h3>
+                    </div>
+                    <div class="severity-body">
+                        <p class="severity-description">Accidents with severe injuries requiring hospitalization and extended medical treatment.</p>
+                        <div class="severity-criteria">
+                            <h4>Key Indicators:</h4>
+                            <ul>
+                                <li><i class="fas fa-angle-right"></i> 1 Fatality</li>
+                                <li><i class="fas fa-angle-right"></i> 3-7 Casualties</li>
+                                <li><i class="fas fa-angle-right"></i> Moderate Risk Factors</li>
+                                <li><i class="fas fa-angle-right"></i> Poor Conditions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="severity-card-home minor">
+                    <div class="severity-header">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Minor</h3>
+                    </div>
+                    <div class="severity-body">
+                        <p class="severity-description">Accidents with minor injuries or property damage only, typically requiring minimal medical attention.</p>
+                        <div class="severity-criteria">
+                            <h4>Key Indicators:</h4>
+                            <ul>
+                                <li><i class="fas fa-angle-right"></i> 0 Fatalities</li>
+                                <li><i class="fas fa-angle-right"></i> 0-3 Casualties</li>
+                                <li><i class="fas fa-angle-right"></i> Safe Conditions</li>
+                                <li><i class="fas fa-angle-right"></i> Low Speed Impact</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-section">
+    <div class="container">
+        <div class="section-header-home text-center">
+            <h2>How Our System Works</h2>
+            <p>Four simple steps to predict accident severity with 99% accuracy</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="step-card-home">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="fas fa-edit"></i></div>
+                    <h4>Enter Details</h4>
+                    <p>Input 22 accident parameters including location, time, weather, casualties, and driver information.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="step-card-home">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="fas fa-cogs"></i></div>
+                    <h4>Feature Engineering</h4>
+                    <p>System automatically generates 33 engineered features for comprehensive analysis.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="step-card-home">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="fas fa-brain"></i></div>
+                    <h4>AI Processing</h4>
+                    <p>Ensemble model analyzes all features and predicts severity with high confidence.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="step-card-home">
+                    <div class="step-number">04</div>
+                    <div class="step-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h4>Get Results</h4>
+                    <p>Receive instant prediction with confidence score and probability breakdown.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-banner">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-banner-item">
+                    <h2>99.33%</h2>
+                    <p>Model Accuracy</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-banner-item">
+                    <h2>3,000+</h2>
+                    <p>Training Records</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-banner-item">
+                    <h2>33</h2>
+                    <p>Features Analyzed</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-banner-item">
+                    <h2>3</h2>
+                    <p>Severity Levels</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section-home">
+    <div class="container">
+        <div class="cta-card">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2>Ready to Start Predicting?</h2>
+                    <p>Use our advanced AI system to predict accident severity with industry-leading accuracy</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{{ url_for('predict') }}" class="btn btn-cta">
+                        <i class="fas fa-rocket"></i> Start Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

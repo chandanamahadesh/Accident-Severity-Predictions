@@ -1,0 +1,22 @@
+{
+  "users": [
+    {
+      "id": "user_0_20251223221145",
+      "username": "abc",
+      "email": "abc@gmail.com",
+      "password_hash": "scrypt:32768:8:1$ytlYiZHeR0PDgG8p$c62709a8aa7c51c3ac80639a89591a472aa277040d6254f5d1c8f88c7143528e9f9c991e2af10715da151601fc3851c131d46551bb7779b89a340a0ac4aee2b4",
+      "role": "user",
+      "created_at": "2025-12-23T22:11:45.207523"
+    }
+  ],
+  "admins": [
+    {
+      "id": "admin_0_20251223224817",
+      "username": "admin",
+      "email": "admin@gmail.com",
+      "password_hash": "scrypt:32768:8:1$hl6ZVbnbvC3wBovR$4f30713cc00b839c4d5bec5443ae6f670f959bb530b50c294b46a4104b24e658f10aa22bf2217333e7c8f29495ad4deb5d5c3d019dc8f5774ba6daf2331075e2",
+      "role": "admin",
+      "created_at": "2025-12-23T22:48:17.504130"
+    }
+  ]
+}

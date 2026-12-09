@@ -1,0 +1,579 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction - Accident Prediction System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .prediction-page {
+        background: var(--gray-50);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+    
+    .prediction-header {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        padding: 3rem 0;
+        margin-bottom: 2rem;
+        border-radius: 0 0 30px 30px;
+        box-shadow: 0 10px 40px rgba(30, 64, 175, 0.2);
+    }
+    
+    .prediction-header h2 {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .prediction-header p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.2rem;
+        margin: 0;
+    }
+    
+    .prediction-card {
+        background: white;
+        padding: 3rem;
+        border-radius: 24px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    .form-section {
+        padding: 2rem 0;
+        border-bottom: 3px solid var(--gray-100);
+        margin-bottom: 2rem;
+    }
+    
+    .form-section:last-of-type {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 1.75rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--primary-blue);
+    }
+    
+    .section-title i {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #1e40af, #3b82f6);
+        color: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: var(--gray-700);
+        margin-bottom: 0.625rem;
+        font-size: 1rem;
+        display: block;
+    }
+    
+    .form-label .required {
+        color: var(--danger-red);
+        margin-left: 3px;
+    }
+    
+    .form-control,
+    .form-select {
+        padding: 0.875rem 1.125rem;
+        border: 2px solid var(--gray-200);
+        border-radius: 12px;
+        font-size: 1.05rem;
+        transition: all 0.3s;
+        background-color: var(--gray-50);
+        font-weight: 500;
+    }
+    
+    .form-control:hover,
+    .form-select:hover {
+        border-color: var(--gray-300);
+        background-color: white;
+    }
+    
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--primary-blue);
+        box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.1);
+        outline: none;
+        background-color: white;
+    }
+    
+    .form-actions {
+        display: flex;
+        gap: 1.25rem;
+        margin-top: 3rem;
+        padding-top: 2.5rem;
+        border-top: 3px solid var(--gray-100);
+    }
+    
+    .btn-submit {
+        flex: 1;
+        padding: 1.125rem 2rem;
+        font-size: 1.15rem;
+        font-weight: 700;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #1e40af, #3b82f6);
+        color: white;
+        border: none;
+        transition: all 0.3s;
+        box-shadow: 0 4px 16px rgba(30, 64, 175, 0.3);
+    }
+    
+    .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(30, 64, 175, 0.4);
+    }
+    
+    .btn-submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+    
+    .btn-reset-form {
+        padding: 1.125rem 2rem;
+        font-size: 1.15rem;
+        font-weight: 600;
+        border-radius: 12px;
+        background: white;
+        color: var(--gray-700);
+        border: 2px solid var(--gray-300);
+        transition: all 0.3s;
+    }
+    
+    .btn-reset-form:hover {
+        background: var(--gray-100);
+        border-color: var(--gray-400);
+        color: var(--gray-900);
+    }
+    
+    .info-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(30, 64, 175, 0.1);
+        color: var(--primary-blue);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-top: 0.5rem;
+    }
+    
+    .info-badge i {
+        font-size: 1rem;
+    }
+    
+    /* Result Modal Styling */
+    .modal-content {
+        border-radius: 20px;
+        border: none;
+        overflow: hidden;
+    }
+    
+    .modal-header {
+        background: linear-gradient(135deg, #1e40af, #3b82f6);
+        color: white;
+        border: none;
+        padding: 1.5rem;
+    }
+    
+    .modal-title {
+        font-weight: 700;
+        font-size: 1.5rem;
+    }
+    
+    .modal-body {
+        padding: 2.5rem;
+    }
+    
+    #resultContent {
+        text-align: center;
+    }
+    
+    .result-icon {
+        margin-bottom: 1.5rem;
+    }
+    
+    .probability-breakdown {
+        background: var(--gray-50);
+        padding: 1.5rem;
+        border-radius: 16px;
+        margin: 1.5rem auto;
+    }
+    
+    .progress {
+        height: 12px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .progress-bar {
+        border-radius: 8px;
+    }
+    
+    @media (max-width: 768px) {
+        .prediction-header h2 {
+            font-size: 1.75rem;
+        }
+        
+        .prediction-card {
+            padding: 2rem 1.5rem;
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+        }
+        
+        .form-actions {
+            flex-direction: column;
+        }
+        
+        .btn-submit,
+        .btn-reset-form {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="prediction-page">
+    <!-- Header -->
+    <div class="prediction-header">
+        <div class="container">
+            <div class="text-center">
+                <h2>
+                    <i class="fas fa-calculator"></i> Accident Severity Prediction
+                </h2>
+                <p>Enter accident details below to get AI-powered severity prediction with 99.33% accuracy</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="prediction-card">
+            <form id="predictionForm" method="POST">
+                
+                <!-- Section 1: Location Information -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Location Information</span>
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="state" class="form-label">State Name <span class="required">*</span></label>
+                            <select class="form-select" id="state" name="state" required>
+                                <option value="">Select State</option>
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Karnataka">Karnataka</option>
+                                <option value="Tamil Nadu">Tamil Nadu</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Gujarat">Gujarat</option>
+                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                <option value="West Bengal">West Bengal</option>
+                                <option value="Rajasthan">Rajasthan</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="city" class="form-label">City Name <span class="required">*</span></label>
+                            <select class="form-select" id="city" name="city" required>
+                                <option value="">Select City</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Chennai">Chennai</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Pune">Pune</option>
+                                <option value="Hyderabad">Hyderabad</option>
+                                <option value="Kolkata">Kolkata</option>
+                                <option value="Ahmedabad">Ahmedabad</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Date & Time Information -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Date & Time Information</span>
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label for="year" class="form-label">Year <span class="required">*</span></label>
+                            <input type="number" class="form-control" id="year" name="year" min="2018" max="2025" required>
+                            <div class="info-badge">
+                                <i class="fas fa-info-circle"></i> 2018-2025
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="month" class="form-label">Month <span class="required">*</span></label>
+                            <select class="form-select" id="month" name="month" required>
+                                <option value="">Select Month</option>
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="day" class="form-label">Day of Week <span class="required">*</span></label>
+                            <select class="form-select" id="day" name="day" required>
+                                <option value="">Select Day</option>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                                <option value="Sunday">Sunday</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="time" class="form-label">Time of Day <span class="required">*</span></label>
+                            <input type="time" class="form-control" id="time" name="time" required>
+                            <div class="info-badge">
+                                <i class="fas fa-clock"></i> 24-hour format
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Accident Details -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-car-crash"></i>
+                        <span>Accident Details</span>
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label for="vehicles" class="form-label">Number of Vehicles <span class="required">*</span></label>
+                            <input type="number" class="form-control" id="vehicles" name="vehicles" min="1" max="5" required>
+                            <div class="info-badge">
+                                <i class="fas fa-info-circle"></i> 1-5 vehicles
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="vehicle_type" class="form-label">Vehicle Type <span class="required">*</span></label>
+                            <select class="form-select" id="vehicle_type" name="vehicle_type" required>
+                                <option value="">Select Type</option>
+                                <option value="Car">Car</option>
+                                <option value="Two-Wheeler">Two-Wheeler</option>
+                                <option value="Truck">Truck</option>
+                                <option value="Bus">Bus</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="casualties" class="form-label">Casualties <span class="required">*</span></label>
+                            <input type="number" class="form-control" id="casualties" name="casualties" min="0" max="10" required>
+                            <div class="info-badge">
+                                <i class="fas fa-user-injured"></i> 0-10 people
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="fatalities" class="form-label">Fatalities <span class="required">*</span></label>
+                            <input type="number" class="form-control" id="fatalities" name="fatalities" min="0" max="5" required>
+                            <div class="info-badge">
+                                <i class="fas fa-info-circle"></i> 0-5 people
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Environmental Conditions -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-cloud-sun"></i>
+                        <span>Environmental Conditions</span>
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label for="weather" class="form-label">Weather <span class="required">*</span></label>
+                            <select class="form-select" id="weather" name="weather" required>
+                                <option value="">Select Weather</option>
+                                <option value="Clear">Clear</option>
+                                <option value="Rainy">Rainy</option>
+                                <option value="Foggy">Foggy</option>
+                                <option value="Cloudy">Cloudy</option>
+                                <option value="Stormy">Stormy</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="road_type" class="form-label">Road Type <span class="required">*</span></label>
+                            <select class="form-select" id="road_type" name="road_type" required>
+                                <option value="">Select Road Type</option>
+                                <option value="National Highway">National Highway</option>
+                                <option value="State Highway">State Highway</option>
+                                <option value="Urban Road">Urban Road</option>
+                                <option value="Rural Road">Rural Road</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="road_condition" class="form-label">Road Condition <span class="required">*</span></label>
+                            <select class="form-select" id="road_condition" name="road_condition" required>
+                                <option value="">Select Condition</option>
+                                <option value="Dry">Dry</option>
+                                <option value="Wet">Wet</option>
+                                <option value="Damaged">Damaged</option>
+                                <option value="Under Construction">Under Construction</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="lighting" class="form-label">Lighting <span class="required">*</span></label>
+                            <select class="form-select" id="lighting" name="lighting" required>
+                                <option value="">Select Lighting</option>
+                                <option value="Daylight">Daylight</option>
+                                <option value="Dusk">Dusk</option>
+                                <option value="Dark">Dark</option>
+                                <option value="Dawn">Dawn</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Traffic & Speed -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-traffic-light"></i>
+                        <span>Traffic & Speed</span>
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="traffic_control" class="form-label">Traffic Control <span class="required">*</span></label>
+                            <select class="form-select" id="traffic_control" name="traffic_control" required>
+                                <option value="">Select Control Type</option>
+                                <option value="Signals">Traffic Signals</option>
+                                <option value="Signs">Traffic Signs</option>
+                                <option value="None">None</option>
+                                <option value="Police">Police Control</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="speed" class="form-label">Speed Limit (km/h) <span class="required">*</span></label>
+                            <input type="number" class="form-control" id="speed" name="speed" min="30" max="120" required>
+                            <div class="info-badge">
+                                <i class="fas fa-tachometer-alt"></i> 30-120 km/h
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 6: Driver Information -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-user"></i>
+                        <span>Driver Information</span>
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label for="driver_age" class="form-label">Age <span class="required">*</span></label>
+                            <input type="number" class="form-control" id="driver_age" name="driver_age" min="18" max="70" required>
+                            <div class="info-badge">
+                                <i class="fas fa-info-circle"></i> 18-70 years
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="driver_gender" class="form-label">Gender <span class="required">*</span></label>
+                            <select class="form-select" id="driver_gender" name="driver_gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="license_status" class="form-label">License Status <span class="required">*</span></label>
+                            <select class="form-select" id="license_status" name="license_status" required>
+                                <option value="">Select Status</option>
+                                <option value="Valid">Valid</option>
+                                <option value="Expired">Expired</option>
+                                <option value="None">No License</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="alcohol" class="form-label">Alcohol Involved <span class="required">*</span></label>
+                            <select class="form-select" id="alcohol" name="alcohol" required>
+                                <option value="">Select Option</option>
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 7: Location Details -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-road"></i>
+                        <span>Accident Location Details</span>
+                    </h3>
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <label for="location_details" class="form-label">Location Type <span class="required">*</span></label>
+                            <select class="form-select" id="location_details" name="location_details" required>
+                                <option value="">Select Location Type</option>
+                                <option value="Straight Road">Straight Road</option>
+                                <option value="Curve">Curve</option>
+                                <option value="Intersection">Intersection</option>
+                                <option value="Bridge">Bridge</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-submit" id="submitBtn">
+                        <i class="fas fa-brain"></i> Predict Severity
+                    </button>
+                    <button type="reset" class="btn btn-reset-form">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Result Modal -->
+<div class="modal fade" id="resultModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-chart-line"></i> Prediction Result
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="resultContent"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+{% endblock %}

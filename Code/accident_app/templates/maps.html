@@ -1,0 +1,513 @@
+{% extends "base.html" %}
+
+{% block title %}Maps - Accident Prediction System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .maps-page {
+        background: var(--gray-50);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+    
+    .maps-header {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        padding: 3rem 0;
+        margin-bottom: 2rem;
+        border-radius: 0 0 30px 30px;
+        box-shadow: 0 10px 40px rgba(30, 64, 175, 0.2);
+    }
+    
+    .maps-header h2 {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .maps-header p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.2rem;
+        margin: 0;
+    }
+    
+    #map {
+        height: 650px;
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        border: 3px solid white;
+    }
+    
+    .map-controls {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+    }
+    
+    .map-controls h5 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .map-controls h5 i {
+        color: var(--primary-blue);
+        font-size: 1.5rem;
+    }
+    
+    .control-group {
+        margin-bottom: 1.25rem;
+    }
+    
+    .control-group:last-child {
+        margin-bottom: 0;
+    }
+    
+    .control-label {
+        font-weight: 600;
+        color: var(--gray-700);
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+    
+    .form-check {
+        padding-left: 2.5rem;
+    }
+    
+    .form-check-input {
+        width: 1.5rem;
+        height: 1.5rem;
+        margin-top: 0.125rem;
+        cursor: pointer;
+    }
+    
+    .form-check-input:checked {
+        background-color: var(--primary-blue);
+        border-color: var(--primary-blue);
+    }
+    
+    .form-check-label {
+        font-size: 1.05rem;
+        color: var(--gray-700);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .form-check-label i {
+        font-size: 1.2rem;
+    }
+    
+    .form-select {
+        padding: 0.75rem 1rem;
+        border: 2px solid var(--gray-200);
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s;
+        font-weight: 500;
+    }
+    
+    .form-select:focus {
+        border-color: var(--primary-blue);
+        box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.1);
+        outline: none;
+    }
+    
+    .btn-reset {
+        width: 100%;
+        padding: 0.875rem;
+        font-size: 1.05rem;
+        font-weight: 600;
+        border-radius: 12px;
+        background: var(--primary-blue);
+        color: white;
+        border: none;
+        transition: all 0.3s;
+        box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+    }
+    
+    .btn-reset:hover {
+        background: var(--primary-blue-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(30, 64, 175, 0.3);
+    }
+    
+    .map-legend {
+        background: white;
+        padding: 1.75rem;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    
+    .map-legend h6 {
+        font-weight: 700;
+        margin-bottom: 1.25rem;
+        font-size: 1.2rem;
+        color: var(--gray-900);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .map-legend h6 i {
+        color: var(--primary-blue);
+    }
+    
+    .legend-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding: 0.5rem;
+        border-radius: 8px;
+        transition: all 0.2s;
+    }
+    
+    .legend-item:hover {
+        background: var(--gray-50);
+    }
+    
+    .legend-color {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        margin-right: 12px;
+        border: 2px solid white;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    
+    .legend-color.fatal {
+        background-color: #dc2626;
+    }
+    
+    .legend-color.serious {
+        background-color: #f59e0b;
+    }
+    
+    .legend-color.minor {
+        background-color: #22c55e;
+    }
+    
+    .legend-item span {
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: var(--gray-700);
+    }
+    
+    .info-window-content {
+        padding: 12px;
+        min-width: 200px;
+    }
+    
+    .info-window-content h6 {
+        margin: 0 0 12px 0;
+        color: var(--primary-blue);
+        font-weight: 700;
+        font-size: 1.1rem;
+        border-bottom: 2px solid var(--gray-100);
+        padding-bottom: 8px;
+    }
+    
+    .info-window-content p {
+        margin: 6px 0;
+        font-size: 0.95rem;
+        color: var(--gray-700);
+    }
+    
+    .info-window-content strong {
+        color: var(--gray-900);
+        font-weight: 600;
+    }
+    
+    .loading-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255,255,255,0.95);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        border-radius: 20px;
+    }
+    
+    .spinner-container {
+        text-align: center;
+    }
+    
+    .spinner {
+        border: 5px solid var(--gray-200);
+        border-top: 5px solid var(--primary-blue);
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1rem;
+    }
+    
+    .spinner-container p {
+        color: var(--gray-700);
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    .stats-cards-maps {
+        margin-top: 2rem;
+    }
+    
+    .stat-card-map {
+        background: white;
+        padding: 1.75rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+        text-align: center;
+    }
+    
+    .stat-card-map:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+    
+    .stat-icon-map {
+        width: 65px;
+        height: 65px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        margin: 0 auto 1rem;
+    }
+    
+    .stat-icon-map.blue {
+        background-color: rgba(30, 64, 175, 0.1);
+        color: var(--primary-blue);
+    }
+    
+    .stat-icon-map.red {
+        background-color: rgba(220, 38, 38, 0.1);
+        color: var(--danger-red);
+    }
+    
+    .stat-icon-map.yellow {
+        background-color: rgba(245, 158, 11, 0.1);
+        color: var(--warning-yellow);
+    }
+    
+    .stat-icon-map.green {
+        background-color: rgba(34, 197, 94, 0.1);
+        color: var(--success-green);
+    }
+    
+    .stat-card-map h3 {
+        font-size: 2.25rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        color: var(--gray-900);
+    }
+    
+    .stat-card-map p {
+        font-size: 1rem;
+        color: var(--gray-600);
+        margin: 0;
+        font-weight: 500;
+    }
+    
+    .map-container-wrapper {
+        position: relative;
+        background: white;
+        padding: 1.5rem;
+        border-radius: 24px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    @media (max-width: 768px) {
+        #map {
+            height: 450px;
+        }
+        
+        .maps-header h2 {
+            font-size: 1.75rem;
+        }
+        
+        .maps-header p {
+            font-size: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="maps-page">
+    <!-- Header -->
+    <div class="maps-header">
+        <div class="container">
+            <div class="text-center">
+                <h2>
+                    <i class="fas fa-map-marked-alt"></i> Accident Data Visualization
+                </h2>
+                <p>Real-time traffic analysis and accident hotspot mapping across India</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid px-4">
+        <!-- Controls Row -->
+        <div class="row mb-3">
+            <div class="col-lg-9">
+                <div class="map-controls">
+                    <h5><i class="fas fa-sliders-h"></i> Map Controls</h5>
+                    <div class="row">
+                        <div class="col-md-3 mb-3 mb-md-0">
+                            <div class="control-group">
+                                <label class="control-label">Display Options</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="trafficToggle" checked>
+                                    <label class="form-check-label" for="trafficToggle">
+                                        <i class="fas fa-traffic-light text-danger"></i> Show Traffic
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3 mb-3 mb-md-0">
+                            <div class="control-group">
+                                <label class="control-label">&nbsp;</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="markersToggle" checked>
+                                    <label class="form-check-label" for="markersToggle">
+                                        <i class="fas fa-map-marker-alt text-primary"></i> Show Accidents
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3 mb-3 mb-md-0">
+                            <div class="control-group">
+                                <label class="control-label">Filter by Severity</label>
+                                <select class="form-select" id="severityFilter">
+                                    <option value="all">All Severities</option>
+                                    <option value="Fatal">Fatal Only</option>
+                                    <option value="Serious">Serious Only</option>
+                                    <option value="Minor">Minor Only</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="control-group">
+                                <label class="control-label">Quick Actions</label>
+                                <button class="btn btn-reset" onclick="resetMap()">
+                                    <i class="fas fa-sync-alt"></i> Reset View
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3">
+                <div class="map-legend">
+                    <h6><i class="fas fa-info-circle"></i> Legend</h6>
+                    <div class="legend-item">
+                        <div class="legend-color fatal"></div>
+                        <span>Fatal Accidents</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color serious"></div>
+                        <span>Serious Accidents</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color minor"></div>
+                        <span>Minor Accidents</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Container -->
+        <div class="row">
+            <div class="col-12">
+                <div class="map-container-wrapper">
+                    <div id="loadingOverlay" class="loading-overlay">
+                        <div class="spinner-container">
+                            <div class="spinner"></div>
+                            <p><i class="fas fa-map"></i> Loading map data...</p>
+                        </div>
+                    </div>
+                    <div id="map"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row stats-cards-maps">
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-card-map">
+                    <div class="stat-icon-map blue">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 id="totalMarkers">0</h3>
+                    <p>Accidents Shown</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-card-map">
+                    <div class="stat-icon-map red">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <h3 id="fatalCount">0</h3>
+                    <p>Fatal Accidents</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-card-map">
+                    <div class="stat-icon-map yellow">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 id="seriousCount">0</h3>
+                    <p>Serious Accidents</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-card-map">
+                    <div class="stat-icon-map green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 id="minorCount">0</h3>
+                    <p>Minor Accidents</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/maps.js') }}"></script>
+<script>
+    // Google Maps API callback
+    function initMap() {
+        window.mapInitialized = true;
+    }
+</script>
+<script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDYlry_P3p55ig8ZQQO5kggPKbbNXL1R2Y&callback=initMap&libraries=places">
+</script>
+{% endblock %}
